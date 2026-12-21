@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Wacriguna</title>
+  <meta name="description" content="Wacriguna – isometric real-time strategy. Conquer the land, build your kingdom, defeat your rivals.">
+  <meta name="theme-color" content="#1b1a26">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="map"></canvas>
+
+  <section id="screen-menu" class="screen">
+    <img class="logo" src="assets/img/logo.png" alt="Wacriguna">
+    <div id="menu-buttons" class="col"></div>
+  </section>
+
+  <section id="screen-setup" class="screen" hidden>
+    <div class="card">
+      <h2 data-i18n="setup.title"></h2>
+      <div id="setup-body"></div>
+      <div class="row">
+        <button class="btn ghost" data-action="menu-back" data-i18n="menu.back"></button>
+        <button class="btn primary" data-action="setup-start" data-i18n="setup.start"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <header class="topbar">
+      <div id="resources" class="resources"></div>
+      <div class="controls">
+        <span id="date" class="date"></span>
+        <div class="speeds">
+          <button class="btn sm" data-action="speed" data-arg="0" aria-label="pause">❚❚</button>
+          <button class="btn sm" data-action="speed" data-arg="1">1x</button>
+          <button class="btn sm" data-action="speed" data-arg="2">2x</button>
+          <button class="btn sm" data-action="speed" data-arg="3">4x</button>
+        </div>
+        <button class="btn sm" data-action="research-open" aria-label="research"><i class="ic ic-research"></i></button>
+        <button class="btn sm" data-action="pause-open" aria-label="menu">☰</button>
+      </div>
+    </header>
+    <aside id="panel" class="panel" hidden></aside>
+    <div id="tutorial" class="tutorial" hidden></div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
